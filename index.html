@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MD Jahid Fahim | থিঙ্কার, ডিজাইনার ও এক্টিভিস্ট</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Hind+Siliguri:wght@300;400;600;700&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS (via CDN for single file convenience) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0a0a0a',
+                            surface: '#121212',
+                            accent: '#d4af37', // Gold for intellectual premium look
+                            muted: '#a3a3a3'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        bengali: ['Hind Siliguri', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-nav {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .text-glow {
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+        .philosophical-bg {
+            background-image: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #0a0a0a 100%);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-white font-bengali philosophical-bg overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="font-serif text-2xl font-bold tracking-tighter text-brand-accent">M JF.</a>
+            <div class="hidden md:flex space-x-10 text-sm font-medium tracking-wide uppercase">
+                <a href="#home" class="hover:text-brand-accent transition-colors">হোম</a>
+                <a href="#about" class="hover:text-brand-accent transition-colors">পরিচয়</a>
+                <a href="#thoughts" class="hover:text-brand-accent transition-colors">দর্শন</a>
+                <a href="#gallery" class="hover:text-brand-accent transition-colors">গ্যালারি</a>
+                <a href="#contact" class="hover:text-brand-accent transition-colors">যোগাযোগ</a>
+            </div>
+            <button class="md:hidden text-white" id="menuBtn">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed inset-0 bg-brand-dark z-40 hidden flex flex-col items-center justify-center space-y-8 text-2xl font-serif">
+        <a href="#home" class="mobile-link">হোম</a>
+        <a href="#about" class="mobile-link">পরিচয়</a>
+        <a href="#thoughts" class="mobile-link">দর্শন</a>
+        <a href="#gallery" class="mobile-link">গ্যালারি</a>
+        <a href="#contact" class="mobile-link">যোগাযোগ</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center pt-20">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="reveal">
+                <p class="text-brand-accent font-serif italic mb-4 tracking-widest uppercase text-sm">Philosopher. Psychology Enthusiast. Marketing Strategist.</p>
+                <h1 class="font-serif text-6xl md:text-8xl font-bold mb-6 leading-tight text-glow">
+                    MD Jahid <br> <span class="text-brand-accent">Fahim</span>
+                </h1>
+                <p class="text-brand-muted text-lg max-w-lg mb-8 leading-relaxed">
+                    মানুষের মনস্তত্ত্ব, দর্শন এবং বিপণনের গভীরে সত্যের সন্ধান আমার নিত্যদিনের অভ্যাস। আমি বিশ্বাস করি, জ্ঞানের জন্ম হয় কৌতূহল থেকে।
+                </p>
+                <div class="flex space-x-6">
+                    <a href="#about" class="border border-brand-accent text-brand-accent px-8 py-3 font-medium hover:bg-brand-accent hover:text-brand-dark transition-all duration-300">বিস্তারিত জানুন</a>
+                    <a href="#contact" class="px-8 py-3 font-medium hover:underline">যোগাযোগ করুন</a>
+                </div>
+            </div>
+            <div class="relative reveal delay-300">
+                <div class="aspect-[4/5] overflow-hidden grayscale hover:grayscale-0 transition-all duration-700 rounded-sm border border-white/5">
+                    <img src="Photo/584779237_825200153637150_8109663194503132157_n.jpg" alt="MD Jahid Fahim" class="w-full h-full object-cover scale-105 hover:scale-100 transition-transform duration-1000">
+                </div>
+                <!-- Decorative elements -->
+                <div class="absolute -bottom-6 -left-6 w-32 h-32 border-l border-b border-brand-accent"></div>
+                <div class="absolute -top-6 -right-6 w-32 h-32 border-r border-t border-brand-accent opacity-30"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 bg-brand-surface">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-20 items-start">
+                <div class="reveal">
+                    <h2 class="font-serif text-4xl font-bold mb-8 border-l-4 border-brand-accent pl-6">আত্মপরিচয় ও দর্শন</h2>
+                    <div class="space-y-6 text-brand-muted leading-loose text-lg">
+                        <p>
+                            আমি ঢাকার বাসিন্দা, কিন্তু আমার শিকড় লক্ষ্মীপুর জেলার মাটি ও মানুষে। ২০০৩ সালে মার্চ মাসের এক স্নিগ্ধ সকালে আমার যাত্রা শুরু।
+                        </p>
+                        <p>
+                            আমার বায়ো-তে আমি নিজেকে একজন কৌতূহলী ছাত্র হিসেবে পরিচয় দিতে পছন্দ করি। দর্শন, মনোবিজ্ঞান এবং বিপণন — এই তিনটি ধারার সমন্বয় আমার জীবন ও কর্মে এক অনন্য দৃষ্টিভঙ্গি তৈরি করেছে।
+                        </p>
+                        <p>
+                            <strong class="text-white italic font-serif">Nibras Madrasah Debating Club (NMDC)</strong>-এর Associate Director হিসেবে এবং <strong class="text-white">BICS Publication</strong>-এর সাথে যুক্ত থেকে আমি নেতৃত্বের চর্চা ও মননশীল কাজের সাথে জড়িয়ে আছি।
+                        </p>
+                    </div>
+                </div>
+                <div class="reveal delay-300 grid grid-cols-2 gap-4">
+                    <div class="bg-brand-dark p-8 border border-white/5">
+                        <h3 class="text-brand-accent font-serif text-3xl mb-2">12+</h3>
+                        <p class="text-sm uppercase tracking-widest">মাস অভিজ্ঞতা</p>
+                    </div>
+                    <div class="bg-brand-dark p-8 border border-white/5">
+                        <h3 class="text-brand-accent font-serif text-3xl mb-2">40+</h3>
+                        <p class="text-sm uppercase tracking-widest">প্রকল্প সম্পন্ন</p>
+                    </div>
+                    <div class="bg-brand-dark p-8 border border-white/5">
+                        <h3 class="text-brand-accent font-serif text-3xl mb-2">100%</h3>
+                        <p class="text-sm uppercase tracking-widest">সৃজনশীলতা</p>
+                    </div>
+                    <div class="bg-brand-dark p-8 border border-white/5">
+                        <h3 class="text-brand-accent font-serif text-3xl mb-2">ঢাকা</h3>
+                        <p class="text-sm uppercase tracking-widest">বর্তমান অবস্থান</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Thoughts Archive -->
+    <section id="thoughts" class="py-32">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20 reveal">
+                <h2 class="font-serif text-5xl font-bold mb-4">চিন্তার সংগ্রহশালা</h2>
+                <p class="text-brand-muted">সমাজ, ইতিহাস এবং মনস্তত্ত্ব নিয়ে কিছু গভীর পর্যবেক্ষণ</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Thought 1 -->
+                <div class="bg-brand-surface p-10 reveal border-t-2 border-transparent hover:border-brand-accent transition-all duration-500">
+                    <div class="mb-6 opacity-20">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="currentColor"><path d="M10 20v10h10V20H15a5 5 0 0 1 5-5V10a10 10 0 0 0-10 10zM30 20v10h10V20h-5a5 5 0 0 1 5-5V10a10 10 0 0 0-10 10z"/></svg>
+                    </div>
+                    <p class="text-lg italic mb-6 leading-relaxed">
+                        "ইতিহাস যদি 'বিশ্বাসের' ওপর নির্মিত হয়, তথ্যপ্রমাণ দ্বারা যদি তাকে প্রশ্ন করা না যায়, তবে সে ইতিহাস লালন করা জাতিকে অবশ্যই মাশুল দিতে হবে।"
+                    </p>
+                    <span class="text-brand-accent text-xs font-serif uppercase tracking-widest">ইতিহাস ও সমাজ</span>
+                </div>
+
+                <!-- Thought 2 -->
+                <div class="bg-brand-surface p-10 reveal delay-200 border-t-2 border-transparent hover:border-brand-accent transition-all duration-500">
+                    <div class="mb-6 opacity-20">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="currentColor"><path d="M10 20v10h10V20H15a5 5 0 0 1 5-5V10a10 10 0 0 0-10 10zM30 20v10h10V20h-5a5 5 0 0 1 5-5V10a10 10 0 0 0-10 10z"/></svg>
+                    </div>
+                    <p class="text-lg italic mb-6 leading-relaxed">
+                        "রাগ একটি অগ্নিকাণ্ডের ছোট ফুলকি, যা দ্রুত নিয়ন্ত্রণ না করলে তা দাবানলে পরিণত হয়ে সম্পর্ক ও জীবনের স্থিতিশীলতা পুড়িয়ে দেয়।"
+                    </p>
+                    <span class="text-brand-accent text-xs font-serif uppercase tracking-widest">মনস্তত্ত্ব ও জীবন</span>
+                </div>
+
+                <!-- Thought 3 -->
+                <div class="bg-brand-surface p-10 reveal delay-400 border-t-2 border-transparent hover:border-brand-accent transition-all duration-500">
+                    <div class="mb-6 opacity-20">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="currentColor"><path d="M10 20v10h10V20H15a5 5 0 0 1 5-5V10a10 10 0 0 0-10 10zM30 20v10h10V20h-5a5 5 0 0 1 5-5V10a10 10 0 0 0-10 10z"/></svg>
+                    </div>
+                    <p class="text-lg italic mb-6 leading-relaxed">
+                        "ভবিষ্যৎ প্রেডিক্ট করা হয় অতীত থেকে। অতীত যদি করাপটেড বা মিথ্যা হয়, তবে ভবিষ্যৎ কখনো নির্ভুলভাবে নির্মাণ করা সম্ভব নয়।"
+                    </p>
+                    <span class="text-brand-accent text-xs font-serif uppercase tracking-widest">ভবিষ্যৎ দর্শন</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-32 bg-brand-surface">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 reveal">
+                <div>
+                    <h2 class="font-serif text-5xl font-bold mb-4">গ্যালারি</h2>
+                    <p class="text-brand-muted">মূহুর্ত ও অনুভবের স্থিরচিত্র</p>
+                </div>
+                <div class="mt-8 md:mt-0">
+                    <p class="text-brand-accent font-serif italic text-xl">"নিজের চেহারা দেখে নিজেরই ভয় লাগছে..."</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Chair photo (Main) -->
+                <div class="md:col-span-2 md:row-span-2 overflow-hidden reveal">
+                    <img src="Photo/981940466_1173179415505887_2527461434442544547_n.jfif" alt="Fahim on Blue Chair" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700 grayscale hover:grayscale-0">
+                </div>
+                <div class="aspect-square overflow-hidden reveal delay-100">
+                    <img src="Photo/643793992_904721539018344_1481254458076715036_n.jpg" alt="Gallery 1" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700 grayscale hover:grayscale-0">
+                </div>
+                <div class="aspect-square overflow-hidden reveal delay-200">
+                    <img src="Photo/654209819_921484980675333_5220813049021808480_n.jpg" alt="Gallery 2" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700 grayscale hover:grayscale-0">
+                </div>
+                <div class="aspect-square overflow-hidden reveal">
+                    <img src="Photo/486239598_638550938968740_4957776583998991411_n.jpg" alt="Gallery 3" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700 grayscale hover:grayscale-0">
+                </div>
+                <div class="aspect-square overflow-hidden reveal delay-100">
+                    <img src="Photo/659085369_929731699850661_691167087723632658_n.jpg" alt="Gallery 4" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700 grayscale hover:grayscale-0">
+                </div>
+                <div class="aspect-square overflow-hidden reveal delay-200">
+                    <img src="Photo/532130625_746026178221215_3448632312430723212_n.jpg" alt="Gallery 5" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700 grayscale hover:grayscale-0">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="bg-brand-surface p-12 md:p-20 grid md:grid-cols-2 gap-16 items-center reveal">
+                <div>
+                    <h2 class="font-serif text-5xl font-bold mb-8 text-glow">যোগাযোগ করুন</h2>
+                    <p class="text-brand-muted mb-10 text-lg">
+                        আমার চিন্তা বা কাজের বিষয়ে আপনার কোনো মতামত থাকলে বা নতুন কোনো প্রকল্পের প্রস্তাব থাকলে সরাসরি যোগাযোগ করতে পারেন।
+                    </p>
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-4">
+                            <span class="w-12 h-12 bg-white/5 flex items-center justify-center text-brand-accent">FB</span>
+                            <a href="https://www.facebook.com/hmjahidfahim" target="_blank" class="text-white hover:text-brand-accent transition-colors">facebook.com/hmjahidfahim</a>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="w-12 h-12 bg-white/5 flex items-center justify-center text-brand-accent">EM</span>
+                            <span class="text-white">hmrahman424@gmail.com</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="w-12 h-12 bg-white/5 flex items-center justify-center text-brand-accent">WB</span>
+                            <a href="https://pantheoncite.io" target="_blank" class="text-white hover:text-brand-accent transition-colors">pantheoncite.io</a>
+                        </div>
+                    </div>
+                </div>
+                <form class="space-y-6">
+                    <div>
+                        <input type="text" placeholder="আপনার নাম" class="w-full bg-brand-dark border border-white/10 px-6 py-4 outline-none focus:border-brand-accent transition-colors">
+                    </div>
+                    <div>
+                        <input type="email" placeholder="ইমেইল ঠিকানা" class="w-full bg-brand-dark border border-white/10 px-6 py-4 outline-none focus:border-brand-accent transition-colors">
+                    </div>
+                    <div>
+                        <textarea placeholder="বার্তা..." rows="5" class="w-full bg-brand-dark border border-white/10 px-6 py-4 outline-none focus:border-brand-accent transition-colors"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-brand-accent text-brand-dark font-bold py-4 hover:bg-white transition-all duration-300">পাঠিয়ে দিন</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-brand-muted text-sm uppercase tracking-widest">
+            <p>&copy; 2026 MD Jahid Fahim. All Rights Reserved.</p>
+            <div class="mt-4 md:mt-0">
+                Crafted with Precision and Insight
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Reveal Animations on Scroll
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        // Initial call
+        reveal();
+
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            document.body.classList.toggle('overflow-hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            });
+        });
+    </script>
+</body>
+</html>
